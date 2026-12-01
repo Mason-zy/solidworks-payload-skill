@@ -1,0 +1,5 @@
+demo-output/
+*.swp
+*.swb
+~$*
+*.log
