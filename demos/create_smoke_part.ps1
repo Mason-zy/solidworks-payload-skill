@@ -53,8 +53,15 @@ $boss = $model.FeatureManager.FeatureExtrusion3(
 )
 if ($null -eq $boss) { throw 'Boss extrusion failed; no native part was saved.' }
 $null = $model.ForceRebuild3($false)
-if (-not $model.SaveAs3($target, 0, 0)) {
-    throw "SOLIDWORKS SaveAs3 failed: $target"
+$saveStatus = $model.SaveAs3($target, 0, 0)
+# Legacy IModelDoc2.SaveAs3 normally returns an integer error code: zero is success.
+if ($saveStatus -is [bool]) {
+    $saved = $saveStatus
+} else {
+    $saved = ($null -ne $saveStatus -and [int]$saveStatus -eq 0)
+}
+if (-not $saved -or -not (Test-Path -LiteralPath $target -PathType Leaf)) {
+    throw "SOLIDWORKS SaveAs3 failed (status: $saveStatus): $target"
 }
 Write-Output "Created: $target"
 Write-Output "Open the part and inspect its sketch, boss feature, and 40 x 20 x 5 mm dimensions."

@@ -14,6 +14,6 @@ The API has [`UserControlBackground`](https://help.solidworks.com/2025/English/a
 
 ## Community MCP
 
-Community examples: [SW_MCP](https://github.com/d-veloping/SW_MCP) and [solidworks-mcp-server](https://github.com/AvishakeAdhikary/solidworks-mcp-server). They state that they control a running SOLIDWORKS session through COM. Evaluate actual tool coverage and compatibility; pin a version; run a disposable part/assembly/drawing probe before using project files. Avoid claiming a generic, official SOLIDWORKS MCP is present merely because a community server exists.
+See [MCP setup](mcp_setup.md) for a pinned community candidate, exact setup and rollback steps, and limitations. Evaluate actual tool coverage and compatibility; run a disposable part/assembly/drawing probe before using project files. Avoid claiming a generic, official SOLIDWORKS MCP is present merely because a community server exists.
 
 When an MCP is absent or incomplete, an official API macro or external COM client can still create the deliverable. Prefer explicit API return checks and reopen/rebuild checks over relying on UI appearance alone.

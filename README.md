@@ -27,10 +27,10 @@ This creates `smoke_plate.SLDPRT` with a 40 × 20 × 5 mm boss. Check that it re
 
 ## Snap-fit validation
 
-Use [the small trial](demos/snap_fit_trial.md) to confirm contact and nonlinear analysis availability. The engineering workflow is in [references/snap_fit.md](references/snap_fit.md). A static screenshot, interference check, or Motion study alone does not establish insertion or retention force.
+Use [the small manual trial](demos/snap_fit_trial.md) to check contact and nonlinear analysis availability. It is a procedure, not a bundled solved model. The engineering workflow is in [references/snap_fit.md](references/snap_fit.md). A static screenshot, interference check, or Motion study alone does not establish insertion or retention force.
 
 ## Automation routes
 
 The official SOLIDWORKS API is the underlying route. Community MCP servers can expose portions of that API to AI agents; examples include [SW_MCP](https://github.com/d-veloping/SW_MCP) and [solidworks-mcp-server](https://github.com/AvishakeAdhikary/solidworks-mcp-server). Neither project is bundled or automatically installed. Select one only after checking installed SOLIDWORKS version, commands needed for the current job, and a small native-file smoke test.
 
-See [automation notes](references/automation.md) for the decision criteria and official documentation.
+See [MCP setup and verification](references/mcp_setup.md) for a pinned, reproducible install route, limitations, troubleshooting and removal. See [automation notes](references/automation.md) for decision criteria.

@@ -1,19 +1,15 @@
-# Two-part snap-fit trial
+# Manual two-part snap-fit trial
 
-This disposable fixture checks that the workstation can run a contact and retention study. It is not a production latch.
+This is a proposed exercise, not a prebuilt or validated model. Build it in a disposable folder using licensed SOLIDWORKS Simulation nonlinear analysis. Record exact dimensions, axes, material and contact geometry; adapt model and travel after checking clearance and convergence.
 
-## Geometry
+Make a cantilever tab roughly 25 × 8 × 2 mm with a 1 mm root fillet and a 0.8 mm hook, and a separate fixed catch on a 40 × 20 × 5 mm plate. Choose a mating ramp and catch ledge that allow the tab to deflect sideways. Start unengaged without interpenetration. Seated hook overlap in the flex direction is nominally 0.2 mm; this is not initial interpenetration.
 
-- Fixed catch: 40 × 20 × 5 mm plate with a 2 mm high hook.
-- Flexible tab: 25 × 8 × 2 mm cantilever with a 0.8 mm hook and 1 mm root fillet.
-- Start with 0.2 mm nominal interference in the direction of tab deflection. Name the tab/catch contact faces.
+Use a known material dataset and realistic friction. These illustrative numbers have not been shown to solve or produce a given force. They do not define a production latch or acceptance force.
 
-Use a known, licensed material model. These dimensions are only a smoke specimen; they do not set a safe retention target.
+1. Save separate native parts and their assembly. Identify X as insertion direction and Y as flex direction. Constrain the real catch and tab mounts without preventing the hook flexing.
+2. Create a nonlinear static study with large displacement, local contact and intermediate result/restart storage. Starting unengaged, use a prescribed X displacement time curve to advance through the catch, hold at seated travel, and reverse X until pull-out. Determine travel from geometry. Allow the tab to rebound in Y at the hold; do not prescribe Y displacement at the hook.
+3. If a prescribed DOF must be free, choose `Off` in its time curve, not a zero multiplier, and check remaining restraints prevent rigid-body drift. Save and inspect the seated step before reversing; if using separate studies ensure a supported restart carries the deformed state and contact history.
+4. Inspect true-scale deformation and contact pressure at insertion peak, seated hold and pull-out. In Results > List Result Force select Reaction force on the driven face and graph signed X over time. Export and pair it with imposed X displacement. Obtain local contact force separately.
+5. Refine contact/root mesh and time increments; compare peak forces and root strain. Save assembly, study and solver data.
 
-## Actions
-
-1. Create separate `.SLDPRT` parts and a mated `.SLDASM`. Run interference detection and document the intended hook overlap.
-2. Create a nonlinear static study with large displacement and local contact at the two hook faces. Fix the catch's mounting face. Move the tab's mounting face through insertion, unload to zero applied displacement, then pull in reverse.
-3. Plot reaction force against travel and save the seated state. Check contact pressure and root strain/stress. Repeat with a finer contact-region mesh.
-
-**Pass for environment validation:** native study opens, meshes, solves all three phases, and produces a force–travel curve plus a seated contact state. **Do not report a usable retention force** if the study is missing, fails to converge, or lacks suitable material data.
+**Environment pass:** study opens, all phases converge, seated contact is visible, and a signed force–travel curve can be recovered and reproduced with a finer mesh. Otherwise record the failure and do not claim a retention force.
